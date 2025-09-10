@@ -1,0 +1,25 @@
+{
+  "name": "realestate-website-framework",
+  "version": "1.0.0",
+  "description": "A customizable website framework for real estate agents",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .js,.jsx,.ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["real-estate", "website", "framework", "agents"],
+  "author": "Bret",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "dependencies": {
+    "lucide-react": "^0.263.1"
+  }
+}
