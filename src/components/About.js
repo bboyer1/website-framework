@@ -73,11 +73,11 @@ export function createAbout(config) {
           <div>
             <div class="stats-grid">
               <div class="stat-item">
-                <span class="stat-number">200+</span>
+                <span class="stat-number"><strong>200+</strong></span>
                 <span class="stat-label">Homes Sold</span>
               </div>
               <div class="stat-item">
-                <span class="stat-number">$120M+</span>
+                <span class="stat-number"><strong>$120M+</strong></span>
                 <span class="stat-label">In Sales</span>
               </div>
               <div class="stat-item">
@@ -115,8 +115,8 @@ export function createAbout(config) {
             
             <h4 class="mb-2 text-primary">Why Choose Me?</h4>
             <ul style="list-style: none; padding: 0;">
-              <li style="margin-bottom: 0.5rem;">✓ CRS designation - top 3% of all REALTORS®</li>
-              <li style="margin-bottom: 0.5rem;">✓ $120M+ in coastal property sales over 8 years</li>
+              <li style="margin-bottom: 0.5rem;">✓ CRS designation - top <strong>3%</strong> of all REALTORS®</li>
+              <li style="margin-bottom: 0.5rem;">✓ <strong>$120M+</strong> in coastal property sales over <strong>8 years</strong></li>
               <li style="margin-bottom: 0.5rem;">✓ Expert in Myrtle Beach & Grand Strand markets</li>
               <li style="margin-bottom: 0.5rem;">✓ Specialist in vacation rental investments</li>
               <li style="margin-bottom: 0.5rem;">✓ Available 7 days a week during peak season</li>

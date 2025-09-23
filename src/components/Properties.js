@@ -49,48 +49,57 @@ export function createProperties(config) {
   return `
     <section id="properties" class="section">
       <style>
-        .properties-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-          gap: 2rem;
+        .properties-carousel {
+          position: relative;
+          overflow: hidden;
+          margin: 0 -1rem;
         }
-        
+
+        .carousel-container {
+          display: flex;
+          transition: transform 0.3s ease;
+          gap: 2rem;
+          padding: 0 1rem;
+        }
+
         .property-card {
           background: white;
           border-radius: 1rem;
           overflow: hidden;
           box-shadow: var(--shadow);
           transition: transform 0.3s ease, box-shadow 0.3s ease;
+          min-width: 350px;
+          flex-shrink: 0;
         }
-        
+
         .property-card:hover {
           transform: translateY(-8px);
           box-shadow: var(--shadow-lg);
         }
-        
+
         .property-image {
           width: 100%;
           height: 250px;
           object-fit: cover;
         }
-        
+
         .property-content {
           padding: 1.5rem;
         }
-        
+
         .property-price {
           font-size: 1.75rem;
           font-weight: 800;
           color: var(--primary-color);
           margin-bottom: 0.5rem;
         }
-        
+
         .property-address {
           color: var(--text-light);
           margin-bottom: 1rem;
           font-size: 0.95rem;
         }
-        
+
         .property-details {
           display: flex;
           justify-content: space-between;
@@ -99,24 +108,24 @@ export function createProperties(config) {
           background: var(--bg-light);
           border-radius: 0.5rem;
         }
-        
+
         .detail-item {
           text-align: center;
         }
-        
+
         .detail-number {
           font-weight: 700;
           color: var(--text-color);
           display: block;
         }
-        
+
         .detail-label {
           font-size: 0.75rem;
           color: var(--text-light);
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
-        
+
         .property-status {
           display: inline-block;
           padding: 0.25rem 0.75rem;
@@ -126,72 +135,145 @@ export function createProperties(config) {
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
-        
+
         .status-sale {
           background: #dcfce7;
           color: #166534;
         }
-        
+
         .status-contract {
           background: #fef3c7;
           color: #92400e;
         }
-        
+
         .status-sold {
           background: #fee2e2;
           color: #991b1b;
         }
-        
+
         .status-listed {
           background: #dbeafe;
           color: #1d4ed8;
         }
-        
+
+        .carousel-controls {
+          display: flex;
+          justify-content: center;
+          gap: 1rem;
+          margin-top: 2rem;
+        }
+
+        .carousel-btn {
+          background: var(--primary-color);
+          color: white;
+          border: none;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 1.2rem;
+        }
+
+        .carousel-btn:hover {
+          background: var(--primary-dark);
+          transform: scale(1.1);
+        }
+
+        .carousel-btn:disabled {
+          background: #ccc;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        .carousel-indicators {
+          display: flex;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 1rem;
+        }
+
+        .indicator {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #ddd;
+          border: none;
+          cursor: pointer;
+          transition: background 0.3s ease;
+        }
+
+        .indicator.active {
+          background: var(--primary-color);
+        }
+
         .view-all-btn {
           text-align: center;
           margin-top: 3rem;
         }
+
+        @media (max-width: 768px) {
+          .property-card {
+            min-width: 280px;
+          }
+        }
       </style>
-      
+
       <div class="container">
         <h2 class="section-title">Featured Properties</h2>
-        
-        <div class="properties-grid">
-          ${sampleProperties.map(property => `
-            <div class="property-card">
-              <img src="${property.image}" alt="${property.address}" class="property-image">
-              <div class="property-content">
-                <div class="property-price">${property.price}</div>
-                <div class="property-address">${property.address}</div>
-                
-                <div class="property-details">
-                  <div class="detail-item">
-                    <span class="detail-number">${property.beds}</span>
-                    <span class="detail-label">Beds</span>
+
+        <div class="properties-carousel" id="properties-carousel">
+          <div class="carousel-container" id="carousel-container">
+            ${sampleProperties.map(property => `
+              <div class="property-card">
+                <img src="${property.image}" alt="${property.address}" class="property-image">
+                <div class="property-content">
+                  <div class="property-price">${property.price}</div>
+                  <div class="property-address">${property.address}</div>
+
+                  <div class="property-details">
+                    <div class="detail-item">
+                      <span class="detail-number">${property.beds}</span>
+                      <span class="detail-label">Beds</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-number">${property.baths}</span>
+                      <span class="detail-label">Baths</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-number">${property.sqft}</span>
+                      <span class="detail-label">Sq Ft</span>
+                    </div>
                   </div>
-                  <div class="detail-item">
-                    <span class="detail-number">${property.baths}</span>
-                    <span class="detail-label">Baths</span>
-                  </div>
-                  <div class="detail-item">
-                    <span class="detail-number">${property.sqft}</span>
-                    <span class="detail-label">Sq Ft</span>
-                  </div>
+
+                  <span class="property-status ${
+                    property.status === 'For Sale' ? 'status-sale' :
+                    property.status === 'Under Contract' ? 'status-contract' :
+                    property.status === 'Just Listed' ? 'status-listed' :
+                    property.status === 'Recently Sold' ? 'status-sold' : 'status-sold'
+                  }">
+                    ${property.status}
+                  </span>
                 </div>
-                
-                <span class="property-status ${
-                  property.status === 'For Sale' ? 'status-sale' : 
-                  property.status === 'Under Contract' ? 'status-contract' : 
-                  property.status === 'Just Listed' ? 'status-listed' :
-                  property.status === 'Recently Sold' ? 'status-sold' : 'status-sold'
-                }">
-                  ${property.status}
-                </span>
               </div>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>
+
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prev-btn">‹</button>
+            <button class="carousel-btn" id="next-btn">›</button>
+          </div>
+
+          <div class="carousel-indicators" id="carousel-indicators">
+            ${sampleProperties.map((_, index) => `
+              <button class="indicator ${index === 0 ? 'active' : ''}" data-slide="${index}"></button>
+            `).join('')}
+          </div>
         </div>
-        
+
         <div class="view-all-btn">
           <a href="#contact" class="btn btn-primary">View All Properties</a>
         </div>
