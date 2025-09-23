@@ -102,7 +102,7 @@ export function createAbout(config) {
           <div>
             <h3 class="mb-4">Your Trusted Real Estate Professional</h3>
             <p class="mb-4">
-              ${config.agent.bio} I understand that buying or selling coastal property in the Myrtle Beach area requires expertise in unique market dynamics, seasonal trends, and waterfront regulations.
+              I understand that buying or selling coastal property in the Myrtle Beach area requires expertise in unique market dynamics, seasonal trends, and waterfront regulations.
             </p>
             
             <p class="mb-4">

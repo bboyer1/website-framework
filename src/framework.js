@@ -271,23 +271,6 @@ export class RealEstateFramework {
         }
       }
 
-      @keyframes bounceIn {
-        0% {
-          opacity: 0;
-          transform: scale(0.3);
-        }
-        50% {
-          opacity: 1;
-          transform: scale(1.05);
-        }
-        70% {
-          transform: scale(0.9);
-        }
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
 
       @keyframes ripple {
         0% {
@@ -323,10 +306,6 @@ export class RealEstateFramework {
 
       .property-card {
         transition: all 0.3s ease;
-      }
-
-      .property-card:hover {
-        animation: bounceIn 0.6s ease;
       }
 
       .btn {

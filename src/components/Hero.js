@@ -201,7 +201,7 @@ export function createHero(config) {
             </p>
             <div class="hero-buttons">
               <a href="#properties" class="btn btn-primary">View Properties</a>
-              <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+              <a href="#contact" class="btn btn-primary">Get In Touch</a>
             </div>
           </div>
         </div>
